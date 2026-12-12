@@ -1,0 +1,68 @@
+/* Only on screens wide enough to have an empty right margin. */
+.rail {
+  display: none;
+}
+
+@media (min-width: 1360px) {
+  .rail {
+    display: block;
+    position: fixed;
+    right: var(--space-3);
+    top: 50%;
+    z-index: 10; /* above the drifting clusters */
+    transform: translateY(-50%);
+    padding: var(--space-2);
+    background: var(--bg-raised);
+    border: 1.5px solid var(--line);
+    /* Hidden until the visitor scrolls past the hero. */
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 200ms, visibility 200ms;
+  }
+  .visible {
+    visibility: visible;
+    opacity: 1;
+  }
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 40px;
+  padding: 0 var(--space-2);
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  color: var(--muted);
+}
+
+.link:hover {
+  color: var(--ink);
+  background: #fff;
+}
+
+.index {
+  padding: 0 4px;
+  border: 1px solid currentColor;
+  font-size: 0.7rem;
+}
+
+/* Current section: lime fill + bold + inverted index box. Several cues at
+   once, not color alone. */
+.link[aria-current="location"] {
+  color: var(--ink);
+  font-weight: 700;
+  background: var(--lime);
+}
+.link[aria-current="location"] .index {
+  background: var(--ink);
+  color: var(--lime);
+  border-color: var(--ink);
+}

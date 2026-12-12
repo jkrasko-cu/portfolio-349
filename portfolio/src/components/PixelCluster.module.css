@@ -1,0 +1,57 @@
+.cluster {
+  display: grid;
+  pointer-events: none;
+  user-select: none;
+}
+
+.empty {
+  background: transparent;
+}
+
+.solid {
+  background: var(--ink);
+}
+
+/* Fine grid lines drawn with two repeating gradients. */
+.grid {
+  background-color: #cfcfcf;
+  background-image:
+    linear-gradient(rgb(0 0 0 / 0.18) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(0 0 0 / 0.18) 1px, transparent 1px);
+  background-size: 7px 7px;
+}
+
+.lime {
+  background-color: var(--lime);
+  background-image:
+    linear-gradient(rgb(0 0 0 / 0.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(0 0 0 / 0.12) 1px, transparent 1px);
+  background-size: 7px 7px;
+}
+
+/* Lime cell with a gray diagonal "bite" taken out of one corner. Adjacent
+   blob cells line up into one slanted shape across the cluster. */
+.blob {
+  background-color: var(--lime);
+  background-image:
+    linear-gradient(135deg, var(--gray) 0 42%, transparent 42%),
+    linear-gradient(rgb(0 0 0 / 0.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(0 0 0 / 0.12) 1px, transparent 1px);
+  background-size: 100% 100%, 7px 7px, 7px 7px;
+}
+
+/* Dither: a dense dot pattern, masked so it fades out toward the top.
+   That's the "dissolving pixels" look. */
+/* Shared dot pattern */
+.dither,
+.ditherDown {
+  background-image:
+    radial-gradient(var(--ink) 1.6px, transparent 1.7px),
+    radial-gradient(var(--ink) 1.6px, transparent 1.7px);
+  background-size: 6px 6px;
+  background-position: 0 0, 3px 3px;
+}
+
+/* Only the fade direction differs */
+.dither         { mask-image: linear-gradient(to top,    #000 35%, rgb(0 0 0 / 0.15) 85%, transparent); }
+.ditherDown { mask-image: linear-gradient(to bottom, #000 35%, rgb(0 0 0 / 0.15) 85%, transparent); }

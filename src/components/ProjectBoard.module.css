@@ -1,0 +1,52 @@
+/* Joined buttons, same as the Register / Join / Scoreboard group on the CTF
+   page. Neighboring borders collapse into one line with negative margins. */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.filter,
+.sort {
+  margin: 0 -1.5px -1.5px 0;
+  /* [Design: Fitts' law] min 44px tall, which is the common touch-target guideline */
+  min-height: 44px;
+  padding: 0 var(--space-4);
+  font: inherit;
+  font-size: 0.9rem;
+  letter-spacing: 0.06em;
+  color: var(--ink);
+  background: var(--bg-raised);
+  border: 1.5px solid var(--line);
+  cursor: pointer;
+}
+
+.filter:hover,
+.sort:hover {
+  background: #fff;
+}
+
+/* Selected state = lime fill + bold + a "■" marker, so it's not color alone. */
+.filter[aria-pressed="true"],
+.sort[aria-pressed="true"] {
+  background: var(--lime);
+  font-weight: 700;
+}
+.filter[aria-pressed="true"]::before,
+.sort[aria-pressed="true"]::before {
+  content: "■ ";
+}
+
+.count {
+  margin: var(--space-3) 0 var(--space-4);
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}

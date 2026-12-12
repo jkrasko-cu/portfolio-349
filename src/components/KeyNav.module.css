@@ -1,0 +1,40 @@
+/* Small fixed switch in the bottom-left corner, styled like the filters. */
+.toggle {
+  position: fixed;
+  left: var(--space-3);
+  bottom: var(--space-3);
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-height: 44px; /* [Design: Fitts' law] */
+  padding: var(--space-2) var(--space-3);
+  font: inherit;
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+  background: var(--bg-raised);
+  border: 1.5px solid var(--line);
+  cursor: pointer;
+}
+
+.toggle:hover {
+  background: #fff;
+}
+
+/* On = lime + bold, and the label itself says "on", so it's not color alone. */
+.toggle[aria-pressed="true"] {
+  background: var(--lime);
+  font-weight: 700;
+}
+.toggle kbd {
+  font: inherit;
+  padding: 0 4px;
+  border: 1px solid var(--line);
+}
+
+.hint {
+  font-size: 0.72rem;
+  font-weight: 400;
+}

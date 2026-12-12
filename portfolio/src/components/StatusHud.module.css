@@ -1,0 +1,14 @@
+.hud {
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  line-height: 2.1;
+  /* Tabular numbers keep the digits from wiggling as the clock changes. */
+  font-variant-numeric: tabular-nums;
+}
+
+.row {
+  display: flex;
+  gap: var(--space-4);
+  justify-content: space-between;
+}
+

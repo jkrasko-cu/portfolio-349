@@ -1,0 +1,318 @@
+/* ==========================================================================
+   Home page layout
+   ========================================================================== */
+
+.page {
+  position: relative;
+  overflow-x: clip; /* decorations may poke past the edge; don't scroll sideways */
+}
+
+/* ---------- Top bar: terminal (left) + HUD & nav (right) ---------- */
+.topbar {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-5);
+  padding: var(--space-4) var(--space-5) 0;
+}
+
+.topRight {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  width: 300px;
+}
+
+/* ---------- Decorative clusters ---------- */
+.clusterLeft,
+.clusterRight {
+  position: absolute;
+  z-index: 0;
+}
+.clusterLeft {
+  left: 3%;
+  top: 40vh;
+}
+.clusterRight {
+  right: 4%;
+  top: 58vh;
+}
+
+/* ---------- Hero ---------- */
+.heroCenter {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  min-height: 62vh;
+  margin-top: calc(-1 * var(--space-6)); /* tuck up beside the nav box */
+  padding: 0 var(--space-3) var(--space-7);
+  text-align: center;
+}
+
+.nameFrame {
+  padding: var(--space-3) var(--space-4);
+}
+
+/* [Design: Visual hierarchy] The single largest element on the page. */
+.name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(2.6rem, 8.5vw, 7rem);
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+}
+/* Each name part on its own line. */
+.name span {
+  display: block;
+}
+
+.role {
+  margin: var(--space-2) 0 var(--space-4);
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+/* Joined button group */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  background: var(--bg-raised);
+}
+
+.action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* [Design: Fitts' law] Large targets with lots of padding */
+  min-width: 150px;
+  min-height: 84px;
+  margin: 0 -1.5px 0 0;
+  padding: var(--space-3) var(--space-4);
+  border: 1.5px solid var(--line);
+  font-size: 1.3rem;
+  letter-spacing: 0.12em;
+  line-height: 1.25;
+  text-decoration: none;
+  transition: background-color 120ms;
+}
+.actionWide {
+  min-width: 230px;
+}
+.action:hover,
+.action:focus-visible {
+  background: var(--lime);
+}
+
+/* ---------- Content sections ---------- */
+.sections {
+  position: relative;
+  z-index: 1;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 var(--space-5);
+}
+
+.section {
+  padding-bottom: var(--space-7);
+}
+
+.twoCol {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: var(--space-6);
+}
+
+.h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 500;
+}
+
+.label {
+  margin: 0 0 var(--space-2);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.dates {
+  display: inline-block;
+  margin: 0 0 var(--space-2);
+  padding: 0 6px;
+  background: var(--lime);
+  font-size: 0.8rem;
+}
+
+.job p {
+  margin: 0;
+}
+
+.bullets {
+  margin: var(--space-3) 0 0;
+  padding-left: 0;
+  list-style: none;
+}
+.bullets li {
+  position: relative;
+  padding-left: 1.6em;
+  margin-bottom: var(--space-2);
+}
+.bullets li::before {
+  content: "■";
+  position: absolute;
+  left: 0;
+  font-size: 0.7em;
+  top: 0.25em;
+}
+
+.plainList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pub {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-3) 0;
+  border-bottom: 1px dashed var(--gray-dark);
+}
+
+/* Links in body text are underlined: the classic, recognizable link cue. */
+.inlineLink {
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+}
+.inlineLink:hover {
+  background: var(--lime);
+}
+
+.lead {
+  margin-top: 0;
+  font-size: 1.15rem;
+  line-height: 1.7;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: var(--space-2) var(--space-4);
+  margin: var(--space-4) 0 0;
+  font-size: 0.9rem;
+}
+.facts dt {
+  color: var(--muted);
+}
+.facts dt::after {
+  content: ":";
+}
+.facts dd {
+  margin: 0;
+}
+
+.skillGroup + .skillGroup {
+  margin-top: var(--space-4);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.85rem;
+}
+.chips li {
+  padding: 2px 10px;
+  background: var(--bg-raised);
+  border: 1.5px solid var(--line);
+}
+
+.mailBig {
+  display: inline-block;
+  padding: var(--space-2) var(--space-3);
+  margin-left: calc(-1 * var(--space-3));
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 4.5vw, 3rem);
+  text-decoration: none;
+  word-break: break-all;
+}
+.mailBig:hover,
+.mailBig:focus-visible {
+  background: var(--lime);
+}
+
+.socials {
+  display: flex;
+  gap: var(--space-4);
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: var(--space-4) var(--space-5);
+  border-top: 1.5px solid var(--line);
+  font-size: 0.8rem;
+  color: var(--muted);
+  padding: var(--space-4) var(--space-5) calc(var(--space-4) + 64px);
+}
+
+/* ---------- Responsive ----------
+   Below 900px: stack everything and hide the decorations that would
+   collide with content. */
+@media (max-width: 900px) {
+  .topbar {
+    flex-direction: column;
+    padding: var(--space-3);
+  }
+  .topRight {
+    width: 100%;
+  }
+  .clusterLeft,
+  .clusterRight {
+    display: none;
+  }
+  .heroCenter {
+    margin-top: 0;
+    padding-top: var(--space-5);
+  }
+  .twoCol {
+    grid-template-columns: 1fr;
+    gap: var(--space-5);
+  }
+  .sections {
+    padding: 0 var(--space-3);
+  }
+  .action {
+    min-width: 0;
+    flex: 1 1 33%;
+    font-size: 1rem;
+  }
+  .actionWide {
+    min-width: 0;
+  }
+}
